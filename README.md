@@ -18,7 +18,11 @@ The supervisor extracts a structured plan from the request. LangGraph routes eac
 2. Set `GROQ_API_KEY` in Colab Secrets with notebook access enabled, or enter it in the notebook’s hidden prompt.
 3. Run the setup and workflow cells in order. Step 8 includes a complete workflow and an interview-only request. Step 9 checks missing inputs.
 
-## Run the web demo locally
+## Preview in Colab
+
+After the workflow cells, run the optional Gradio install and launch cells at the end of the notebook. Open the temporary share link printed by Colab. Keep the Colab session running while you use the demo.
+
+## Run the Streamlit demo locally
 
 Use Python 3.11 or 3.12. Set `GROQ_API_KEY` in your environment or a local `.streamlit/secrets.toml` file, then run:
 
