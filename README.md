@@ -2,7 +2,7 @@
 
 A multi-agent career assistant that turns one request into a job shortlist, tailored application materials, or interview practice. Built with Python, LangGraph, and Groq’s `openai/gpt-oss-120b`.
 
-[Open the notebook in Google Colab](https://colab.research.google.com/github/mennaeldemerdash622/ai-career-assistant/blob/feature/multi-agent-career-assistant/AI_Career_Assistant.ipynb) · [Browse the notebook on GitHub](AI_Career_Assistant.ipynb)
+[Open the notebook in Google Colab](https://colab.research.google.com/github/mennaeldemerdash622/ai-career-assistant/blob/main/AI_Career_Assistant.ipynb) · [Browse the notebook on GitHub](AI_Career_Assistant.ipynb)
 
 ## What it does
 
@@ -16,7 +16,7 @@ The project extends the original single-agent design with three specialists. The
 
 ## Try it in Colab
 
-1. Open the [notebook](https://colab.research.google.com/github/mennaeldemerdash622/ai-career-assistant/blob/feature/multi-agent-career-assistant/AI_Career_Assistant.ipynb).
+1. Open the [notebook](https://colab.research.google.com/github/mennaeldemerdash622/ai-career-assistant/blob/main/AI_Career_Assistant.ipynb).
 2. Add `GROQ_API_KEY` to **Colab Secrets** and enable notebook access, or enter it in the hidden prompt.
 3. Run the setup and workflow cells in order, including the JSON planner setup. Run **Step 8** for the full and interview-only examples, and **Step 9** for the missing-input check.
 
