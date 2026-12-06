@@ -1,7 +1,0 @@
-streamlit>=1.40,<2
-langchain>=1,<2
-langgraph>=1,<2
-langchain-groq>=1,<2
-langchain-core>=1,<2
-pydantic>=2,<3
-requests>=2.32,<3
