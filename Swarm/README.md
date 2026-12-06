@@ -64,14 +64,6 @@ The supplied notebook uses:
 
 The notebook's `RUN_NOTEBOOK_TESTS = False` setting keeps optional sample tests from running during `Run All`; the full integration request is submitted through Gradio as described in the notebook.
 
-## Important limitations
-
-- Live job search requires the RapidAPI/JSearch configuration described in the notebook. Demo listings are fictional and intended for testing.
-- `InMemorySaver` retains conversation state only while the Colab runtime remains alive; it is not durable storage across runtime restarts.
-- Ollama runs inside the active Colab runtime. Runtime resets stop the server and may remove downloaded model files.
-- The trace is the evidence for execution. A tool call without its matching tool result is not proof of successful completion.
-- This notebook has been inspected statically; this README does not claim a fresh end-to-end runtime test.
-
 ## Compare architectures
 
 - [Supervisor architecture](../Supervisor/README.md)
