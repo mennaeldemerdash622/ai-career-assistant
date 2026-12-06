@@ -32,7 +32,7 @@ The notebook defines one-way handoffs for the full career workflow:
 2. **Application Agent** owns CV analysis, CV bullet rewriting, and cover-letter drafting.
 3. **Interview Agent** owns interview-question generation and practice-answer review, then finishes the request.
 
-The Gradio/Colab entry point selects the starting specialist from the user's request (Job Search, Application, or Interview) using a lightweight deterministic intent check. This is routing at the application entry point, not a Supervisor agent. For multi-stage requests, the existing one-way handoffs continue the workflow: Job Search → Application → Interview. If a request mentions more than one task area, the starting point follows that order.
+The compiled Swarm starts with `job_search_agent` as its default active agent. For a combined career request, the agents use the one-way handoffs to continue through the requested stages: Job Search → Application → Interview. The notebook does not implement a separate intent-based entry selector for starting directly at Application or Interview.
 
 ## Agents and tools
 
