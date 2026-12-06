@@ -41,6 +41,17 @@ The supervisor is the orchestration component in this architecture. The speciali
 4. Run the full-workflow example and inspect the execution trace.
 5. If you launch the optional Gradio interface, treat its public share URL as temporary.
 
+## Run the Streamlit app
+
+From the repository root, install the Supervisor dependencies and launch the app:
+
+```bash
+python -m pip install -r Supervisor/requirements.txt
+streamlit run Supervisor/app.py
+```
+
+Set `GROQ_API_KEY` in your environment or Streamlit Secrets before submitting a request. The app uses fictional demo job listings by default. For live job search, configure `RAPIDAPI_KEY` and set `JOB_SEARCH_MODE=live`. Never commit API keys or candidate personal data.
+
 ## Validation notes
 
 Use the notebook's own trace and tool results as the source of truth. A tool should be marked successful only when its corresponding tool result is present. Do not treat a generated summary alone as proof that every specialist tool completed.
