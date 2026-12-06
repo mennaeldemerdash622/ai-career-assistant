@@ -530,14 +530,27 @@ def make_worker(tool_node):
             updates["listings"] = listings
 
         elif task == "shortlist_jobs":
-            ranking = ShortlistResult.model_validate_json(content)
-            updates["ranked"] = [
-                {
-                    **state["listings"][item.listing_number - 1],
-                    "reason": item.reason,
-                }
-                for item in ranking.ranked
-            ]
+            try:
+                ranking = ShortlistResult.model_validate_json(content)
+                numbers = [item.listing_number for item in ranking.ranked]
+                if (
+                    not numbers
+                    or len(numbers) > 3
+                    or len(set(numbers)) != len(numbers)
+                    or any(number < 1 or number > len(state["listings"]) for number in numbers)
+                ):
+                    raise ValueError("Shortlist returned missing, duplicate, or out-of-range listing numbers.")
+
+                updates["ranked"] = [
+                    {
+                        **state["listings"][item.listing_number - 1],
+                        "reason": item.reason,
+                    }
+                    for item in ranking.ranked
+                ]
+            except (ValueError, TypeError, KeyError) as exc:
+                blocked[task] = f"Could not validate the shortlist result: {exc}"
+                return {"blocked": blocked}
 
         updates["results"] = {**state["results"], task: content}
         return updates
