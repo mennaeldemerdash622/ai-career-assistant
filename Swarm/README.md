@@ -32,7 +32,7 @@ The notebook defines one-way handoffs for the full career workflow:
 2. **Application Agent** owns CV analysis, CV bullet rewriting, and cover-letter drafting.
 3. **Interview Agent** owns interview-question generation and practice-answer review, then finishes the request.
 
-For requests that need only one specialist, the Swarm can finish with that specialist instead of forcing every agent to run.
+The compiled Swarm currently starts from `job_search_agent` by default. The full workflow follows the one-way handoff chain above. Direct requests intended only for Application or Interview should be tested explicitly; this notebook does not yet expose a user-selectable starting agent.
 
 ## Agents and tools
 
